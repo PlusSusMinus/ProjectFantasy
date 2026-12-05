@@ -12,5 +12,6 @@ public class Main {
     public static void main(String[] args) {
         new ConsoleApplication(new InputStreamReader(System.in), new PrintWriter(System.out),
                 ProvisionalCombatDefinitions::newBattle, new EnemyPolicy()).run();
+
     }
 }
