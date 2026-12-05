@@ -1,0 +1,35 @@
+# Development roadmap
+
+Status: proposed implementation plan. User-confirmed prototype roster: Ifrit, Saria, and one placeholder enemy.
+
+## Milestones
+
+| Milestone | Deliverable | Exit gate |
+| --- | --- | --- |
+| M0: Foundation | IntelliJ project, rules glossary, package boundaries, build/test setup | Compile the starter and resolve the rules needed for the first action |
+| M1: First battle | Ifrit and Saria versus the placeholder; one initial action each; HP, turn order, enemy action, result, restart | A complete battle can be played and restarted with clean state |
+| M2: Core combat | Arts/physical/true damage, SP costs, target validation, healing, combat log | Invalid actions cannot consume resources; valid actions resolve predictably |
+| M3: Character identities | Ifrit ignite and buffs; Saria counters and shields; then their multi-turn fourth actions | Both kits work under documented rules with interaction tests |
+| M4: Combat checkpoint | Readable action/status UI, repeatable encounters, basic balance and usability | A playtester can understand and finish combat without developer explanation |
+| M5: Floor sandbox | One handcrafted branching floor, run state, Hope/Ingots, recruitment, shop, safe house, encounter, a few items | Traverse a short route and save/reload between nodes using simulated battle outcomes |
+| M6: First integration | Actual battles launched by nodes; HP/defeat carry-over; rewards and initial collectible modifiers | Complete a route with at least two battles and a recovery/reward decision |
+| M7: Roguelike systems | Seeded generation, valid paths, Lucidity, Adventure Level, extra node types, bosses | Complete a standard run; generated floors satisfy route constraints |
+| M8: Content expansion | Additional characters, advanced collectibles, optional floor, alternate endings, final assets | Meet an agreed release scope with regression and playtesting coverage |
+
+Do not add Ptilopsis or another playable character as a prerequisite for M4. The narrowed prototype deliberately proves the system using only Ifrit and Saria.
+
+## Why integration happens at M6
+
+Complete one small version of each system, then connect them before producing all floors and collectibles. A tiny integrated run exposes HP persistence, reward duplication, modifier application, and defeat-handling problems early.
+
+Retain a standalone combat sandbox throughout development. It should launch predefined encounters directly, bypassing the map.
+
+## Later content order
+
+After integration, a reasonable sequence is Ptilopsis (healing/stun), Astgenne (aim and target memory), Magallan (summons), then Muelsyse (replacement and copying). Ferdinand requires inventory and equipment conversion; Silence's availability requires story progression. This is a future proposal, not an expansion of the initial prototype.
+
+Stun, freeze, and necrotized can be added as isolated scenarios when needed. Their existence in the outline does not require forcing them into the placeholder enemy's first design.
+
+## Work cadence
+
+For each increment: select a small observable behaviour, record required rule decisions, implement it, verify it, update documentation, and play it. Use milestone gates rather than calendar estimates until team availability and implementation speed are known.
