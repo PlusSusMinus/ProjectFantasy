@@ -19,6 +19,7 @@ import static org.example.content.ProvisionalCombatDefinitions.*;
 enum CharacterArtwork {
     IFRIT_IDLE(IFRIT.id(), "ifrit_idle.png", 1f),
     SARIA_IDLE(SARIA.id(), "saria_idle.png", 1f),
+    ASTGENNE_IDLE(ASTGENNE.id(), "astgenne_idle.png", 1f),
     DUMMY_IDLE(PLACEHOLDER_ENEMY.id(), "dummy_idle.png", 1f);
 
     private static final float INSET = 8;

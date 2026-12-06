@@ -4,9 +4,17 @@
 
 All game visual and audio assets are created by the project owner and human artist/audio collaborators. Do not use AI-generated or AI-edited sprites, portraits, backgrounds, icons, VFX artwork, music, or sounds.
 
-The playable client includes the supplied static Ifrit, Saria and dummy sketches. Replace an export under `gdx-battle/src/main/resources/art/characters/` and rebuild to change its artwork. The three filenames are `ifrit_idle.png`, `saria_idle.png` and `dummy_idle.png`. The dummy represents Training Enemy.
+The playable client includes the supplied static Ifrit, Saria, Astgenne and dummy sketches. Replace an export under `gdx-battle/src/main/resources/art/characters/` and rebuild to change its artwork. The filenames are `ifrit_idle.png`, `saria_idle.png`, `astgenne_idle.png` and `dummy_idle.png`. Both training enemies share the dummy.
 
 Each entry in the desktop client's `CharacterArtwork` enum pairs a stable combat content ID with its export and display scale. A scale of 1 fits the available area. Use a smaller positive fraction to reduce one sprite around its foot anchor. The current sketches all use 1. Their 648 × 498 canvases share a baseline at stage Y = 603.
+
+## Astgenne in the three-versus-two encounter
+
+Use one **648 × 498 px transparent RGBA PNG**, facing screen-right toward the enemies. Place the planted feet around the horizontal midpoint at the bottom of the canvas. Keep the bow, hair and clothing fully inside the frame. The loader skips fully transparent bottom rows and preserves the artist's horizontal framing.
+
+On the 1920 × 1080 reference stage (origin at bottom left), Astgenne occupies the third ally card at **(780, 595), 304 × 265**. The drawable area runs from **(788, 603) to (1076, 852)**, or **288 × 249**. Its bottom-centre anchor is **(932, 603)**. The recommended export provides 2.25 source pixels per reference unit when fitted to that width. The supplied sketch has six transparent bottom rows, so its fitted region measures about **288 × 219** at scale 1. The full card receives clicks, including through the clear margins.
+
+Runtime path: `gdx-battle/src/main/resources/art/characters/astgenne_idle.png`. Keep any editable master separately under `assets-source/characters/astgenne/`.
 
 ## Static Ifrit demo for the playable libGDX client
 

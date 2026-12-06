@@ -31,7 +31,9 @@ In IntelliJ, run `org.example.gdxcombat.DesktopBattleMain` on the `fantasy-gdx-b
 
 The left enemy card is Training Enemy (`enemy-1`, 60 HP). The right is Reinforced Training Enemy (`enemy-2`, 120 HP). Both use the dummy sketch and the same attack, defences, speed and lowest-current-HP targeting policy. Each surviving enemy acts once per round, original first on the speed tie.
 
-The party cards show Ifrit, Saria and Astgenne from left to right. Speed gives the opening turn order **Ifrit → Astgenne → Saria → Training Enemy → Reinforced Training Enemy**. Astgenne's labelled rectangle has 110 HP, 32 ATK, 6 DEF, 25 Speed, 0 Arts ATK and 5 RES. Strike costs 0 SP. Heavy Strike costs 2 SP and adds 16 attack power to its one physical hit. Both use the normal 1 SP regeneration and neither rolls Ignite.
+The party cards show Ifrit, Saria and Astgenne from left to right. Speed gives the opening turn order **Ifrit → Astgenne → Saria → Training Enemy → Reinforced Training Enemy**. Astgenne has 110 HP, 32 ATK, 6 DEF, 25 Speed, 0 Arts ATK and 5 RES. Strike costs 0 SP. Heavy Strike costs 2 SP and adds 16 attack power to its one physical hit. Both use the normal 1 SP regeneration and neither rolls Ignite.
+
+Astgenne's third-slot sketch uses the same ground alignment and motion as the other party cards. To review a replacement, rebuild and launch with `--two-enemies`, watch her lunge on Strike, then use Saria's First Aid and click the transparent lower-left margin inside Astgenne's card. Her selection border and name should identify her. [Export specifications](06-art-and-audio.md#astgenne-in-the-three-versus-two-encounter)
 
 **Short desktop check**
 

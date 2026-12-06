@@ -55,7 +55,7 @@ Use configurable test values, visibly labelled provisional. The initial actions 
 
 ### Astgenne
 
-The two-enemy encounter uses Astgenne's provisional physical-attacker kit. Her stats are **110 HP, 32 ATK, 6 DEF, 25 Speed, 0 Arts ATK and 5 RES**. She acts between Ifrit and Saria and appears as a labelled rectangle.
+The two-enemy encounter uses Astgenne's provisional physical-attacker kit. Her stats are **110 HP, 32 ATK, 6 DEF, 25 Speed, 0 Arts ATK and 5 RES**. She acts between Ifrit and Saria. Her card displays the supplied static sketch and falls back to a labelled rectangle when the export is unavailable.
 
 | Action | Cost | Effect on one living opponent |
 | --- | --- | --- |
