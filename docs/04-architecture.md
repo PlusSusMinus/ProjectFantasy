@@ -41,7 +41,7 @@ Do not create a subclass per character by default. A shared combatant model plus
 
 ## Determinism and presentation
 
-When probability mechanics are implemented, pass a seedable random source into combat. Sort trigger processing and tie resolution explicitly. Do not use animation timing, wall-clock time, or unordered collection iteration for rules.
+Ignite already uses a seedable, battle-owned random source. Sort trigger processing and tie resolution explicitly. Do not use animation timing, wall-clock time, or unordered collection iteration for rules.
 
 Resolve state changes once, then let the presentation consume events such as `DamageApplied`, `Healed`, `ConditionApplied`, and `UnitDefeated`. An animation may delay the next input, but it cannot reapply damage. Begin with a simple ordered result list; a global event bus is unnecessary.
 
@@ -113,3 +113,6 @@ invalidates the revision and clears feedback. Playback consumes elapsed seconds
 on the render thread. Scene2D and its FitViewport share drawing and picking
 coordinates. The stage, font and solid-colour drawing texture are disposed on exit.
 
+## Combat menu redesign boundary
+
+The [Combat menu redesign](15-combat-menu-redesign.md) covers the playable libGDX view. Keep hover, layout, and visual transitions in presentation. Use existing validated requests for confirmed actions and the controller’s captured event values during playback. Share coordinates between drawing and picking when cards move or the viewport resizes.

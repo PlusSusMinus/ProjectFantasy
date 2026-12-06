@@ -11,7 +11,7 @@ These documents were read in the planning conversation. Their original PDFs are 
 | Project Fantasy basic Concept(1).pdf | Branching runs, node types, collectibles, HP persistence, death/revival |
 | Project Fantasy Concept.pdf | General concept; its extracted text matched the basic concept outline |
 
-The latest user scope takes precedence: the initial combat prototype has Ifrit, Saria, and one placeholder enemy. Numerical balance values and rules labelled proposed are recommendations, not quotations from the outlines.
+The original scope established the default Ifrit/Saria encounter. Later owner decisions added the optional Astgenne 3v2 encounter. See the [decision log](07-decision-log.md) for the current scope. Numerical balance values and rules labelled proposed are recommendations, not quotations from the outlines.
 
 ## Official technical references
 

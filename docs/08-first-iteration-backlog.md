@@ -60,6 +60,12 @@ Desktop readability and mouse interaction remain open for manual review in the
 - [x] Sequence structured action feedback, enemy turns, terminal results and fresh restart.
 - [x] Review native gameplay. The owner verified resizing, target selection, duplicate-confirm prevention, action sequencing, restart and exit. The guide records the scope of this report and the remaining individual checks. [Desktop checklist](14-libgdx-combat.md#manual-desktop-checks)
 
+## Next presentation increment — combat menu redesign
+
+- [ ] Map the owner’s sketches to layout and interaction decisions in the [Combat menu redesign](15-combat-menu-redesign.md).
+- [ ] After design review, implement placement, then interaction feedback in small increments.
+- [ ] Playtest both encounter layouts and record observations before resuming Calc.
+
 ## Iteration 4: Status and character counters
 
 - [x] Implement Ignite application, refresh, affected-unit turn-end damage, expiration and lethal ticks.
@@ -83,7 +89,7 @@ Acceptance: all three target relationships behave as documented; temporary effec
 
 - [ ] Implement Scorched Earth under an accepted upkeep/termination rule.
 - [ ] Implement Calcification under an accepted duration/action-lock rule.
-- [ ] Playtest readability and choices with the same three combatants.
+- [ ] Playtest readability and choices in both the default 2v1 and optional 3v2 encounters.
 - [ ] Document known limitations and any balance changes.
 
 Acceptance: the M4 gate in [the roadmap](01-development-roadmap.md) is satisfied. No extra character, floor, or collectible is required to finish this prototype.

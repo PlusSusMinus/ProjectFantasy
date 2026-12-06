@@ -53,7 +53,7 @@ For pixel art, use consistent native pixel density, nearest-neighbour sampling, 
 
 For illustrated art, select export sizes using maximum intended on-screen size and zoom. Keep editable masters at a useful higher resolution; large exports for every frame increase memory use. These dimensions do not select a graphics engine.
 
-## First artist brief
+## Original first artist brief (completed for the demo)
 
 Create only a rough Ifrit pose, a rough Saria pose, and optionally a rough generic enemy before commissioning finished animation. First test them alongside health/SP displays, commands, tooltips, and the combat log.
 
@@ -66,7 +66,7 @@ Agree on:
 - Smallest supported display/window and readable UI scale.
 - Static sprites versus frame animation or skeletal animation.
 
-The current prototype has two allies and one enemy. Do not assume that layout determines the final party limit.
+The default encounter has two allies and one enemy. The optional libGDX encounter has three allies and two enemies. Both layouts use the supplied human-made sketches. Final party limits remain open.
 
 ## Delivery conventions
 

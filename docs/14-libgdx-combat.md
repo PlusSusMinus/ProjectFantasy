@@ -100,9 +100,12 @@ The owner reports that Ignite passed manual desktop review and behaved as intend
 
 ## Review the static Ifrit image
 
+This check uses the default encounter. The optional encounter adds Astgenne’s sketch and reuses the dummy sketch for the second enemy. The owner has tried the view with the new Astgenne asset and confirmed that it works.
+
 1. The supplied Ifrit, Saria and dummy PNGs are in `gdx-battle/src/main/resources/art/characters/`. Replace the corresponding idle PNG to review a new sketch. The [art handoff](06-art-and-audio.md#static-ifrit-demo-for-the-playable-libgdx-client) gives export and anchor specifications.
 2. From the project root run `.\mvnw.cmd -f gdx-battle/pom.xml clean compile exec:java`. Maven copies the PNG onto the client classpath. In IntelliJ, reload the desktop POM, rebuild the module so its resources are copied, then run DesktopBattleMain on its module classpath. Relaunch after replacing the file.
 3. Check all three poses along the shared ground line. Resize wide and tall, then check proportions, active and target indicators, names, HP/SP and status text.
 4. Use Sword Swing and watch Ifrit lunge and settle. On Saria's turn choose First Aid and click transparent space inside Ifrit's card. Confirm the selection. Watch Training Enemy hit Ifrit and check that she recoils and returns to the same resting position. Restart and check the pose again.
 5. With the export absent the original labelled rectangle appears. An unreadable export also uses the rectangle and reports its path in the run console. After removing a previously copied export, use a clean build before checking the fallback.
 
+The [Combat menu redesign](15-combat-menu-redesign.md) tracks the upcoming revision. The controls above describe the current build.

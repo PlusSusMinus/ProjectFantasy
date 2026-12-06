@@ -1,6 +1,6 @@
 # Development roadmap
 
-Status: proposed implementation plan. User-confirmed prototype roster: Ifrit, Saria, and one placeholder enemy.
+The default encounter pairs Ifrit and Saria against Training Enemy (60 HP). The optional libGDX encounter adds Astgenne and Reinforced Training Enemy (120 HP). Iterations 0–3 and Ignite are complete. The next increment is the [Combat menu redesign](15-combat-menu-redesign.md) before Saria’s Calc counter.
 
 ## Milestones
 
@@ -16,7 +16,7 @@ Status: proposed implementation plan. User-confirmed prototype roster: Ifrit, Sa
 | M7: Roguelike systems | Seeded generation, valid paths, Lucidity, Adventure Level, extra node types, bosses | Complete a standard run; generated floors satisfy route constraints |
 | M8: Content expansion | Additional characters, advanced collectibles, optional floor, alternate endings, final assets | Meet an agreed release scope with regression and playtesting coverage |
 
-Do not add Ptilopsis or another playable character as a prerequisite for M4. The narrowed prototype deliberately proves the system using only Ifrit and Saria.
+Use both existing encounters for M4. The 3v2 encounter exercises five selectable cards and independent enemy feedback. The 2v1 encounter provides a simple first playthrough.
 
 ## Why integration happens at M6
 
@@ -26,7 +26,7 @@ Retain a standalone combat sandbox throughout development. It should launch pred
 
 ## Later content order
 
-After integration, a reasonable sequence is Ptilopsis (healing/stun), Astgenne (aim and target memory), Magallan (summons), then Muelsyse (replacement and copying). Ferdinand requires inventory and equipment conversion; Silence's availability requires story progression. This is a future proposal, not an expansion of the initial prototype.
+After integration, a reasonable sequence is Ptilopsis (healing/stun), Magallan (summons), then Muelsyse (replacement and copying). Ferdinand requires inventory and equipment conversion; Silence's availability requires story progression. These are future proposals. Astgenne already has a playable physical kit. Her earlier aim/target-memory concept remains a separate, unapproved idea.
 
 Stun, freeze, and necrotized can be added as isolated scenarios when needed. Their existence in the outline does not require forcing them into the placeholder enemy's first design.
 

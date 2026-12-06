@@ -1,6 +1,6 @@
 # Project Fantasy continuation handoff
 
-**Start here.** Iterations 0–3 and the bounded Ignite increment are complete. Iteration 4 remains open for Calc. Console, Swing and libGDX use the same combat rules. [Backlog](08-first-iteration-backlog.md) · [Decision log](07-decision-log.md)
+**Start here.** Iterations 0–3 and the bounded Ignite increment are complete. Iteration 4 remains open for Calc. **Next: review the owner’s combat-menu sketches** using the [Combat menu redesign](15-combat-menu-redesign.md). Console, Swing and libGDX use the same combat rules. [Backlog](08-first-iteration-backlog.md) · [Decision log](07-decision-log.md)
 
 ## Implemented combat
 
@@ -50,9 +50,11 @@ After building, choose one entry point. The linked guides include controls and I
 - **Astgenne increment.** Root install passed 65 tests and playable-client verification passed 15, with zero failures, errors or skips. A separate scripted render check inspected all five cards at 1200 × 675 and 1024 × 768, the reinforced enemy recoiling from Strike, and Astgenne selected for First Aid.
 - **Astgenne gameplay, user-reported.** The owner confirmed her gameplay worked as intended in their playtest.
 - **Astgenne artwork, 2026-12-06.** The playable-client clean build passed 15 tests and packaged the supplied PNG. A scripted run in a hidden libGDX desktop window showed the sketch with all five cards at 1200 × 675 and 1024 × 768. Captured frames showed the name and HP/SP labels, Strike lunge and enemy recoil, and the First Aid selection highlight after clicking transparent space inside Astgenne's card.
+- **Astgenne artwork, owner playtest.** The owner tried the playable view with the supplied Astgenne asset and confirmed it works. The individual scenarios above retain their original verification sources.
 - **Playable libGDX, user-reported.** The owner verified resizing, target selection, duplicate-confirm prevention and action sequencing. The owner also confirmed that check 7 (restart during a moving HP bar) and check 8 (closing the application) worked as intended. The fixed 1920 × 1080 layout scales proportionally and letterboxes. Text shrinks with the scene and can be hard to read in small windows. A minimum readable window size, exact attack HP transitions and individual animation timing cues still await desktop confirmation. [Desktop review and repeatable checks](14-libgdx-combat.md#manual-desktop-checks)
 - **Other desktop tools.** The owner previously verified the animation demo's controls, motion, reset, resizing and shutdown. Smooth movement was a qualitative observation. The owner also confirmed the editor's startup inspector fix. Carry forward the guides' outstanding checks separately, including the native Swing battle review. [Animation demo](13-libgdx-animation-demo.md) · [Layout editor](10-battle-layout-mockup.md) · [Swing battle](12-graphical-battle.md)
 
 ## Next work, in order
 
-1. **Calc** follows as its own combat task. Confirm qualifying hit semantics, including blocked and multi-hit attacks, before implementation. [Character outline](02-combat-prototype.md) · [Iteration 4 backlog](08-first-iteration-backlog.md)
+1. **Combat menu redesign.** Start with the [Combat menu redesign](15-combat-menu-redesign.md). Next input: the owner’s sketches or annotated screenshots. Record agreed positions and interactions, then implement and playtest in small presentation increments.
+2. **Calc** follows as its own combat task. Confirm qualifying hit semantics, including blocked and multi-hit attacks, before implementation. [Character outline](02-combat-prototype.md) · [Iteration 4 backlog](08-first-iteration-backlog.md)

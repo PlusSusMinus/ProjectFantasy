@@ -17,7 +17,7 @@ Iterations 0–3 and Ifrit's Ignite talent are implemented. The dated sections p
 - Definitions are immutable; battle constructors copy participant state. Public roster
   access is unmodifiable, with read-only live HP views. Combat is single-threaded.
 
-Temporary values live in `org.example.content.ProvisionalCombatDefinitions`:
+Default-encounter values are listed below. For Astgenne and the additional 120-HP enemy, see the [character specification](02-combat-prototype.md#astgenne) and [two-enemy encounter](14-libgdx-combat.md#two-enemy-encounter). Temporary values live in `org.example.content.ProvisionalCombatDefinitions`:
 
 | Combatant | Maximum HP | ATK | DEF | Speed | Implemented actions |
 | --- | --- | --- | --- | --- | --- |

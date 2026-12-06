@@ -5,7 +5,7 @@
 | ID | Decision | Origin |
 | --- | --- | --- |
 | C01 | Start with standalone combat | User request |
-| C02 | Only Ifrit, Saria, and a placeholder enemy in the initial prototype | Latest user request |
+| C02 | Ifrit, Saria, and a placeholder enemy in the original default encounter | Initial scope; see I17 for the optional encounter |
 | C03 | Exclude collectibles and other non-combat resources from the prototype | User request |
 | C04 | Use readable, documented code following SOLID; support later roguelike systems | User request |
 | C05 | All visual/audio assets are human-made | User request |
@@ -207,3 +207,9 @@ completion, and BattleState remains the sole executor for both teams.
 Ifrit's Sword Swing and base Pyroclasm each roll once on a damaging direct hit that leaves the opponent alive. Use one percentage point per pre-mitigation attack stat, capped at 50%, and a battle-owned seeded integer roll from 0 through 99 strictly below that chance. Rejections and ineligible hits leave the random stream untouched.
 
 Apply five affected-unit turn-end ticks of 4 true damage. Success refreshes to five, failure preserves the counter, and ticks neither stack nor change SP or Shielding. Check the direct action's outcome first. A lethal tick reports defeat and checks survival before scheduling. Restart clears status and playback. The graphical client shows action, application or refresh, tick, and expiration or defeat as distinct ordered events before exposing the next turn or outcome. [Detailed rules](03-combat-rules.md#ignite-approved-iteration-4-increment-2026-11-29)
+
+## I17 — Optional encounter and combat menu priority (2026-12-06 reconciliation)
+
+The optional libGDX encounter fields Ifrit, Saria and Astgenne against 60-HP and 120-HP training enemies. Astgenne has Strike, Heavy Strike and an integrated human-made static sketch. The owner confirmed the gameplay and later the in-game view with the new sketch.
+
+The owner prioritized the [Combat menu redesign](15-combat-menu-redesign.md) before Calc. Collect the owner’s sketches and document placement and pointer interactions first. Precise layout, hover behaviour, colours and transitions await design review.

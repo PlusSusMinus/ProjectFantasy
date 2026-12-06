@@ -1,8 +1,8 @@
 # Desktop animation study
 
 This experiment uses fixed sample data for Ifrit, Saria and Training Enemy. Use it
-to judge geometric motion, label readability and desktop setup before choosing
-a framework for playable combat. All shapes are drawn in code. Text uses the
+to judge geometric motion, label readability and desktop setup as a standalone study alongside
+the chosen libGDX playable client. All shapes are drawn in code. Text uses the
 framework's bundled default font. Production visual and audio assets remain human-made.
 
 ## Launch from PowerShell
@@ -91,6 +91,6 @@ The subsequent playable increment is documented in the [combat guide](14-libgdx-
 4. Resize wide and tall. Assess letterboxing, label size and keyboard response.
    Close with Escape, relaunch, then close with the window button. Check both
    launches return control to the terminal or IDE.
-5. Before choosing a framework, judge motion pacing and input response on the
+5. When repeating the study, judge motion pacing and input response on the
    target desktop alongside readability and the cost of native dependencies and
    packaging. Frame timing and performance have not been benchmarked.
