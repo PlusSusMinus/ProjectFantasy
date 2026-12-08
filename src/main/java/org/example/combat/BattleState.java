@@ -125,6 +125,11 @@ public final class BattleState {
                 + (target.isDefeated() ? " Target defeated." : "");
         actor.regenerateSp();
         events.record(ACTION, target, message);
+        // Once per resolved attack action, including a landed hit mitigated to zero.
+        if (actor.team() == Team.ENEMY && target.gainCalc()) {
+            events.record(CALC_GAINED, target, target.definition().name() + " gained 1 Calc ("
+                    + target.calc() + "/" + MAXIMUM_CALC + ").");
+        }
         if (lostHp > 0 && !target.isDefeated()) {
             tryIgnite(events, actor.definition(), request.action(), target);
         }

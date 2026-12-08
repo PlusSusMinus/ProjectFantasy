@@ -109,8 +109,12 @@ public final class BattleController {
     }
 
     public void confirm(long from) {
-        if (!current(from) || !playerTurn() || target == null) return;
-        resolve(new ActionRequest(actor, action, target), false);
+        if (target != null) submit(from, new ActionRequest(actor, action, target));
+    }
+
+    /** A complete player gesture belongs to the revision where it began. */
+    public void submit(long from, ActionRequest request) {
+        if (current(from) && playerTurn()) resolve(request, false);
     }
 
     private void resolve(ActionRequest request, boolean enemyTurn) {

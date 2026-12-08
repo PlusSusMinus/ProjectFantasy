@@ -60,19 +60,23 @@ Desktop readability and mouse interaction remain open for manual review in the
 - [x] Sequence structured action feedback, enemy turns, terminal results and fresh restart.
 - [x] Review native gameplay. The owner verified resizing, target selection, duplicate-confirm prevention, action sequencing, restart and exit. The guide records the scope of this report and the remaining individual checks. [Desktop checklist](14-libgdx-combat.md#manual-desktop-checks)
 
-## Next presentation increment — combat menu redesign
+## Combat menu redesign — checkpoint closed
 
-- [ ] Map the owner’s sketches to layout and interaction decisions in the [Combat menu redesign](15-combat-menu-redesign.md).
-- [ ] After design review, implement placement, then interaction feedback in small increments.
-- [ ] Playtest both encounter layouts and record observations before resuming Calc.
+- [x] Reconcile the four sketch guides in the [redesign index](15-combat-menu-redesign.md).
+- [x] A. Arrange the base battlefield and add per-unit labels, HP/SP bars and HP-loss trails for both encounters.
+- [x] B. Preview a living ally with a portrait and animated skills in slot order. The owner reported that B passed visual review after polish. [Verification record](14-libgdx-combat.md#manual-desktop-checks)
+- [x] C. Click to inspect any skill. Drag an available skill to highlight legal targets and submit once on a valid drop. The owner confirmed C passed.
+- [x] D. Keep the bottom row on the presented actor. Inspect allies and enemies with zoom and scrollable side panels, including read-only skills. See [acting controls and unit inspection](15e-active-turn-and-unit-inspection.md).
+- [x] D polish. The owner confirmed the acting row and click-to-inspect controls. Frame the visible figure beside a centered panel, preserve the view on same-instance clicks, pan directly on a switch and ease back to overview on dismissal. [Framing decision](15f-inspection-framing-and-camera-motion.md)
+- [x] E. The owner reported that the combat-menu redesign passed manual playtesting. This closes the redesign checkpoint. [Acceptance checks and assets](01-development-roadmap.md#combat-view-increments)
 
 ## Iteration 4: Status and character counters
 
 - [x] Implement Ignite application, refresh, affected-unit turn-end damage, expiration and lethal ticks.
 - [x] Add Ifrit's strength-based ignition chance with battle-owned seeded randomness.
-- [ ] Add Saria's Calc counter with the agreed hit semantics.
+- [x] Add Saria’s battle-owned Calc counter, capped at 5. Each qualifying enemy attack action grants once, including a zero-damage hit.
 - [x] Show Ignite and its remaining ticks with ordered graphical feedback.
-- [ ] Add Calc counter feedback after its hit semantics are agreed.
+- [x] Show each gain after its attack, expose the count in Saria’s inspection panel and reset it on restart. The controlled encounter covers two enemy actions in one round. The multi-hit case awaits a playable multi-hit skill.
 
 Acceptance: identical seed and choices reproduce outcomes; status damage does not incorrectly grant Calc.
 

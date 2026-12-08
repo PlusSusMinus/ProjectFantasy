@@ -1,6 +1,6 @@
 ﻿# Combat prototype specification
 
-The playable prototype covers Iterations 0–3 and Ifrit's Ignite talent. Console, Swing and libGDX share the standalone encounter. Iteration 4 remains open for Calc.
+The playable prototype covers Iterations 0–3, Ifrit's Ignite talent and Saria’s Calc counter. Console, Swing and libGDX share the standalone encounter.
 
 ## Confirmed scope
 
@@ -49,7 +49,7 @@ Use configurable test values, visibly labelled provisional. The initial actions 
 
 - Shielding: halve physical damage after DEF, rounded down, until the start of Saria's next turn. Arts is unaffected; cost 1 SP.
 - First Aid: heal an ally, with stronger healing below 50% HP. Accepted: evaluate the threshold before healing and allow self-targeting.
-- Talent: gain Calc when hit by an attack, excluding status damage; maximum five stacks. Decide whether a multi-hit action grants one stack per hit and whether fully blocked hits count.
+- Saria starts at 0 Calc and gains 1 per direct enemy attack action that lands on her, including a fully blocked hit, up to 5. Multiple hits within a single action share one gain. [Calc rules](03-combat-rules.md#sarias-calc-counter)
 - Calcium Shield: spend two Calc, shield herself and an ally, and reduce one enemy hit. Define whether self-targeting creates only one shield and when shields expire if unused.
 - Calcification: three-turn mode, maximum Calc, stat increases, repeated group healing below 70% HP, and enemy RES reduction. Define whether Saria loses all action opportunities or only attacking actions, and when each effect ends.
 

@@ -1,6 +1,6 @@
 # Development roadmap
 
-The default encounter pairs Ifrit and Saria against Training Enemy (60 HP). The optional libGDX encounter adds Astgenne and Reinforced Training Enemy (120 HP). Iterations 0–3 and Ignite are complete. The next increment is the [Combat menu redesign](15-combat-menu-redesign.md) before Saria’s Calc counter.
+The default encounter pairs Ifrit and Saria against Training Enemy (60 HP). The optional libGDX encounter adds Astgenne and Reinforced Training Enemy (120 HP). The owner verified increment E and closed the combat-menu redesign checkpoint. Saria’s Calc counter is playable and ready for review. Calcium Shield spending is the next increment. [Calc rules](03-combat-rules.md#sarias-calc-counter)
 
 ## Milestones
 
@@ -17,6 +17,20 @@ The default encounter pairs Ifrit and Saria against Training Enemy (60 HP). The 
 | M8: Content expansion | Additional characters, advanced collectibles, optional floor, alternate endings, final assets | Meet an agreed release scope with regression and playtesting coverage |
 
 Use both existing encounters for M4. The 3v2 encounter exercises five selectable cards and independent enemy feedback. The 2v1 encounter provides a simple first playthrough.
+
+## Combat-view increments
+
+These checks define the completed redesign. The [redesign index](15-combat-menu-redesign.md) records its gestures and design decisions.
+
+| Step | Observable acceptance check | Human-made assets or content |
+| --- | --- | --- |
+| A · Base battlefield | In both 2v1 and 3v2, play a hit using the existing controls. Each sprite has its name and unnumbered HP/SP bars beneath it. Only the struck unit’s main HP fill drops on that hit, followed by its darker loss trail. | Reuse the supplied Ifrit, Saria, Astgenne and shared dummy PNGs. The provisional 1.95:1 frame uses a flat backdrop. |
+| B · Portrait and skills | Keep the approved portrait-first entrance and slot order on presented turn changes. | Neutral faces or labelled placeholders and skill icons. |
+| C · Skill details and targeting | Click Sword Swing to read it, then drag it in 3v2. Both living enemies brighten. Drop on Reinforced Training Enemy and observe one swing against that instance with no inspection panel opening. | Reuse B’s icons and the existing skill descriptions and costs. |
+| D · Unit inspection | Click an ally, then inspect each dummy. Each focused sprite and its label stay bright against dim surroundings as the view zooms. The ally panel opens on the right and enemy panels on the left. Expand read-only skills without switching the actor. Check numeric HP/SP against the selected unit and scroll overflowing lore to its last line. | Reuse ally portraits. Supply enemy portrait artwork or approve a crop of the dummy. Supply short lore for each unit. |
+| E · Full playtest | In both encounters, resize and cancel a drag, then complete a valid drop. Watch a heal and subsequent enemy attack separately, and the lethal event before the result. Restart during feedback and after victory. Verify fresh units, round 1 and no delayed action or lingering panel. | Reuse A–D assets. Record window sizes and owner observations. |
+
+The larger milestone sequence remains M4 combat checkpoint, M5 standalone floor with simulated battles, then M6 integration.
 
 ## Why integration happens at M6
 

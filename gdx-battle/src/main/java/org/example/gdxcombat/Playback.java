@@ -27,13 +27,24 @@ final class Playback {
 
     float progress() { return elapsed / SECONDS; }
 
-    int displayedHp(String id, int current, Feedback hit) {
+    float displayedHp(String id, int current, Feedback hit) {
         if (hit == null) return current;
-        var step = hit.event();
-        int from = step.before().get(id).hp();
-        int to = step.after().get(id).hp();
-        double t = Math.max(0, (progress() - 0.25) / 0.75);
-        double remaining = 1 - t * t * (3 - 2 * t);
-        return (int) Math.round(to + remaining * (from - to));
+        int from = hit.event().before().get(id).hp();
+        int to = hit.event().after().get(id).hp();
+        if (to < from) return progress() < 0.25f ? from : to;
+        return easedHp(from, to, 0.25f);
+    }
+
+    float trailingHp(String id, int current, Feedback hit) {
+        if (hit == null) return current;
+        int from = hit.event().before().get(id).hp();
+        int to = hit.event().after().get(id).hp();
+        return easedHp(from, to, to < from ? 0.42f : 0.25f);
+    }
+
+    private float easedHp(int from, int to, float start) {
+        float t = Math.max(0, (progress() - start) / (1 - start));
+        float remaining = 1 - t * t * (3 - 2 * t);
+        return to + remaining * (from - to);
     }
 }

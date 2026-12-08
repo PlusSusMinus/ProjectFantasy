@@ -1,6 +1,6 @@
 ﻿# Combat rules and decision checklist
 
-Iterations 0–3 and Ifrit's Ignite talent are implemented. The dated sections preserve the decisions for each increment.
+Iterations 0–3, Ifrit's Ignite talent and Saria's Calc counter are implemented. The dated sections preserve the decisions for each increment.
 
 ## Implemented temporary rules (Iterations 0-1)
 
@@ -68,6 +68,14 @@ Proposed turn processing: start-of-turn effects; defeat check; action eligibilit
 - Defeat clears the target's Ignite. After lethal tick damage, report defeat and immediately check team survival before scheduler advancement. Stop if a side is gone. A direct action ending the encounter skips the pending tick. Restart clears every counter and pending presentation step.
 - Combat records immutable, ordered before/after values. Present the direct action first, then application or refresh. At the affected turn end show the damage separately, then expiration or defeat when due. The paced client releases input or displays the outcome after the final step. Numeric defaults live in [ProvisionalCombatDefinitions](../src/main/java/org/example/content/ProvisionalCombatDefinitions.java).
 
+## Saria’s Calc counter
+
+Each Saria battle instance starts at 0 Calc and can hold up to 5. When a validated direct enemy attack lands on her, she gains 1 Calc even if mitigation reduces HP loss to zero. A single attack action grants at most 1 across all its hits on her. Two separate attacks can each grant 1, including two enemies acting in the same round. Ignite ticks, healing, rejected requests and attacks on other allies leave her count alone.
+
+Resolve the direct attack and record its HP result first. If the count rises, record a separate Calc gain with its before and after counts before subsequent turn-end events. At 5 the next hit still resolves and produces only its usual feedback. Saria’s inspection panel shows the current count. Restart restores 0. [Controlled playable encounter](14-libgdx-combat.md#reproducible-calc-review)
+
+All implemented attacks are single-hit. The gain is evaluated once per resolved attack action. A future multi-hit skill needs a regression test that lands several hits on Saria within one action. Calcium Shield spending belongs to the next increment.
+
 ## Stats and damage
 
 | Value | Meaning |
@@ -118,7 +126,7 @@ Current Sword Swing applies defeat and checks completion before scheduling anoth
 
 Open questions include simultaneous party/enemy defeat, lethal self-damage costs, multi-hit targeting after a target dies and interactions with future shields.
 
-Restart creates fresh HP, SP, scheduling and random state and clears Shielding and Ignite.
+Restart creates fresh HP, SP, scheduling and random state and clears Shielding, Ignite and Calc.
 
 
 ## First Aid and Basic Attack increment (accepted 2026-11-11)

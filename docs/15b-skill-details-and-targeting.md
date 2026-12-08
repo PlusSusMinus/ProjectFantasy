@@ -4,7 +4,9 @@ Sketch 2 of 4 for the [combat menu redesign](15-combat-menu-redesign.md). Builds
 
 ## Callout 6 — skill details
 
-Clicking a skill icon opens its detail panel. The sketch shows a panel above the skill row, with a pointer connecting it visually to the inspected icon. The skill name is the most prominent line. Show the cost and damage information requested by the owner, together with the skill description shown in the drawing. Use the skill’s actual resource and cost, including zero for a free skill.
+The acting ally’s bottom row is the only casting source. Other units’ skills can be read in their inspection panels. See [acting controls and unit inspection](15e-active-turn-and-unit-inspection.md).
+
+Clicking a bottom-row skill icon opens its detail panel. The sketch shows a panel above the skill row, with a pointer connecting it visually to the inspected icon. The skill name is the most prominent line. Show the cost and damage information requested by the owner, together with the skill description shown in the drawing. Use the skill’s actual resource and cost, including zero for a free skill.
 
 Clicking to inspect is safe. The player can read the details without choosing a target, spending SP or advancing the turn.
 
@@ -26,10 +28,6 @@ Use the full target region, including transparent parts of an entity’s artwork
 - Drag First Aid. Living allies, including Saria, should light up. Drag Shielding instead and check that Saria alone lights up.
 - Release an attack over an ally or empty ground. Verify that HP, SP and turn ownership are unchanged and the drag highlights clear. After resizing, repeat a valid drop to check that target regions still align with the artwork.
 
-## Details still open
+## Playable increment C
 
-- Does the detail panel stay visible, move, or close when dragging begins? How is it dismissed after an inspection-only click? If it overlaps a target, the player must still be able to reach that target.
-- For damaging skills, should the initial panel show attack power, a damage formula, or an estimate that updates over each target? For healing and defensive skills, what should occupy the damage field?
-- May players inspect a greyed-out skill to see its cost and why it is unavailable? Can they begin dragging directly from a resting icon or is a separate inspection click required first?
-
-The redesign changes the mouse gesture used to submit an action. Existing combat validation, turn ownership, single execution and ordered playback still apply.
+Press and release on a visible icon to inspect it. Movement of six screen pixels starts a drag from an available skill. The detail panel shows the base damage rule or effect and explains grey skills. It closes on Escape, a background click, a new drag or a turn change. During a drag, the source ally and skill remain fixed across the battlefield. Restart invalidates the original press. [Playable guide and verification](14-libgdx-combat.md#manual-desktop-checks)

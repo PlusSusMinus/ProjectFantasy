@@ -8,23 +8,31 @@ The playable client includes the supplied static Ifrit, Saria, Astgenne and dumm
 
 Each entry in the desktop client's `CharacterArtwork` enum pairs a stable combat content ID with its export and display scale. A scale of 1 fits the available area. Use a smaller positive fraction to reduce one sprite around its foot anchor. The current sketches all use 1. Their 648 × 498 canvases share a baseline at stage Y = 603.
 
+## Neutral face portraits for the acting ally
+
+Manually crop each ally’s human-made idle artwork to **384 × 288 pixels (4:3 landscape)**. Place one optional PNG per ally in `gdx-battle/src/main/resources/art/portraits/`. Use the filenames `ifrit_face.png`, `saria_face.png` and `astgenne_face.png`. Rebuild or relaunch with the Maven command in the [playable guide](14-libgdx-combat.md) after adding exports.
+
+On the 1950 × 1000 reference stage, the resting frame starts at **(60, 16)** and measures **188 × 138**. Inside its 3-unit border, the drawable area starts at **(63, 19)** and measures **182 × 132**. The full 4:3 export fits at **(66, 19), 176 × 132**, with 3 units to spare on each side inside the border. The client preserves transparent margins and centres the image at its original proportions.
+
+The same neutral crop serves all four HP states in the acting strip and in the inspected ally’s panel. If an ally’s PNG is missing, the preview shows their name and current HP expression in a labelled placeholder.
+
 ## Astgenne in the three-versus-two encounter
 
 Use one **648 × 498 px transparent RGBA PNG**, facing screen-right toward the enemies. Place the planted feet around the horizontal midpoint at the bottom of the canvas. Keep the bow, hair and clothing fully inside the frame. The loader skips fully transparent bottom rows and preserves the artist's horizontal framing.
 
-On the 1920 × 1080 reference stage (origin at bottom left), Astgenne occupies the third ally card at **(780, 595), 304 × 265**. The drawable area runs from **(788, 603) to (1076, 852)**, or **288 × 249**. Its bottom-centre anchor is **(932, 603)**. The recommended export provides 2.25 source pixels per reference unit when fitted to that width. The supplied sketch has six transparent bottom rows, so its fitted region measures about **288 × 219** at scale 1. The full card receives clicks, including through the clear margins.
+On the provisional 1950 × 1000 reference stage (origin at bottom left), Astgenne occupies the third ally card at **(672, 595), 304 × 265**. The drawable area runs from **(680, 603) to (968, 852)**, or **288 × 249**. Its bottom-centre anchor is **(824, 603)**. The recommended export provides 2.25 source pixels per reference unit when fitted to that width. The supplied sketch has six transparent bottom rows, so its fitted region measures about **288 × 219** at scale 1. The full card receives clicks, including through the clear margins.
 
 Runtime path: `gdx-battle/src/main/resources/art/characters/astgenne_idle.png`. Keep any editable master separately under `assets-source/characters/astgenne/`.
 
 ## Static Ifrit demo for the playable libGDX client
 
-These are provisional specifications for one human-drawn resting pose. The measurements come from the playable client's Scene2D card on its 1920 × 1080 FitViewport. Coordinates below start at the bottom left and increase upward.
+These are provisional specifications for one human-drawn resting pose. The measurements come from the playable client's Scene2D card on its 1950 × 1000 FitViewport. Coordinates below start at the bottom left and increase upward.
 
 | Item | Demo specification |
 | --- | --- |
 | Resting target card | Lower left (125, 595), width 340, height 265. The full rectangle accepts target selection. |
 | PNG display bounds | An 8-unit inset on every side gives lower left (133, 603), width 324, height 249. The top right is (457, 852). |
-| Export | One transparent RGBA PNG, **648 × 498 px** recommended. This supplies two source pixels per reference unit at 1920 × 1080 and one per display pixel at 3840 × 2160. At the launcher's 1440 × 810 window cap the art area is about 243 × 187 display pixels. |
+| Export | One transparent RGBA PNG, **648 × 498 px** recommended. This supplies two source pixels per reference unit. At the launcher's 1440 × 810 window cap the art area is about 239 × 184 display pixels. |
 | Fit and anchor | Skip fully transparent bottom rows, uniformly fit the remaining region inside 324 × 249, and align its bottom centre to stage point **(295, 603)**. Narrow exports leave space at the sides, wide exports leave space above. |
 | Pose and padding | Face screen-right toward Training Enemy. Centre the planted stance around the canvas midpoint. Keep the top and side margins needed for the full silhouette and equipment. These margins are preserved. |
 | Runtime export | `gdx-battle/src/main/resources/art/characters/ifrit_idle.png` (case-sensitive). |

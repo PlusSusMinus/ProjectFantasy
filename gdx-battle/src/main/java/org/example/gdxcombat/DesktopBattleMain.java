@@ -21,6 +21,8 @@ public final class DesktopBattleMain {
             screen = new CombatScreen(ProvisionalCombatDefinitions::twoEnemyBattle);
         } else if (options.contains("--ignite-review")) {
             screen = new CombatScreen(ProvisionalCombatDefinitions::igniteReviewBattle);
+        } else if (options.contains("--calc-review")) {
+            screen = new CombatScreen(ProvisionalCombatDefinitions::calcReviewBattle);
         } else {
             screen = new CombatScreen(ProvisionalCombatDefinitions::newBattle);
         }

@@ -73,5 +73,19 @@ final class BoardWidgets implements Disposable {
         };
     }
 
+    BaseDrawable outline(Color edge, float thickness) {
+        return new BaseDrawable() {
+            @Override public void draw(Batch batch, float x, float y, float width, float height) {
+                float previous = batch.getPackedColor();
+                batch.setColor(edge);
+                batch.draw(white, x, y, width, thickness);
+                batch.draw(white, x, y + height - thickness, width, thickness);
+                batch.draw(white, x, y, thickness, height);
+                batch.draw(white, x + width - thickness, y, thickness, height);
+                batch.setPackedColor(previous);
+            }
+        };
+    }
+
     @Override public void dispose() { white.dispose(); font.dispose(); }
 }

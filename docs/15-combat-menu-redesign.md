@@ -1,30 +1,29 @@
 # Combat menu redesign
 
-**Status as of 2026-12-06:** design intake. The owner wants to rearrange the playable libGDX battle view and define how its assets, labels and panels respond to the mouse. This presentation increment comes before Calc. The owner’s sketches and specific hover rules are pending.
+**Checkpoint closed.** The owner reported that the redesign passed manual playtesting and verified increment E.
 
-## Current baseline
+After the owner’s successful C playtest, the [acting controls and unit inspection](15e-active-turn-and-unit-inspection.md) decision revised the sketches. Follow the [roadmap](01-development-roadmap.md#combat-view-increments). For the build you can play today, use the [playable-client controls](14-libgdx-combat.md#controls).
 
-Use the [playable guide](14-libgdx-combat.md) for launch commands and controls. Review the default 2v1 encounter and the denser 3v2 encounter (Ifrit, Saria, Astgenne versus two visually similar enemies at 60 and 120 HP). In 3v2, left-to-right party placement differs from speed order. Keep active unit, selected target, and the unit under the pointer distinguishable.
+## Reading the sketches together
 
-The current view scales a 1920 × 1080 stage with letterboxing. Full cards accept hits on transparent areas. Selecting a valid action and target enables confirmation. Cancel/Escape clears the pending choice. Playback shows ordered changes before advancing. Restart clears pending state. The owner especially values seeing a heal followed by a separate enemy hit. Small-window text readability remains open. The Swing editor and standalone animation demo are reference tools.
+1. [Base combat view](15a-base-combat-view.md). Allies stand on the left and enemies on the right, with a name and unnumbered HP/SP bars beneath each sprite. On HP loss, the main fill drops first and a darker fill catches up. At a presented party turn change the new actor’s portrait leads the skills into place in slot order.
+2. [Skill details and targeting](15b-skill-details-and-targeting.md). Click an icon to read its name, cost, damage or effect information and description. Drag a usable skill to brighten all legal target frames. A valid drop confirms once for that target. Releasing elsewhere clears the preview and leaves the turn available. Only the acting character can use a skill.
+3. [Character details](15c-character-details.md). Click an ally to zoom toward them, dim the surroundings and open the panel on the right. Keep the sprite, name and bars bright. The panel adds the portrait, numeric HP/SP, status, read-only skill descriptions and short lore reachable by scrolling.
+4. [Enemy details](15d-enemy-details.md). Click an enemy for the same inspection, with its panel on the left. Identify each dummy by its battle instance so its name, HP, SP and conditions follow the clicked unit even though both use the same sprite. A skill drop consumes the release so it cannot also open inspection.
 
-## Design intake
+The owner confirmed D’s acting row and click-to-inspect controls. The [inspection framing and camera motion addendum](15f-inspection-framing-and-camera-motion.md) sets the close-up size, centers the opposite panel and defines repeat clicks, direct pans and an interruptible return to overview.
 
-Attach a rough, numbered sketch of the busiest screen and, if available, one marked-up example of a hover or click. Record the sketch filename here when supplied. A photo or annotated screenshot is sufficient. Describe what the player sees first and where their eyes should go after an action. Use the owner’s wording for names and labels.
+## Carry forward from the playable build
 
-| Element | Decisions to fill from the sketch |
-| --- | --- |
-| Character art, HP/SP, status, active turn | Position and grouping; what stays visible with five cards; what the pointer can inspect. |
-| Action controls and description | Resting text, hover preview, pointer exit, click selection, insufficient-SP feedback. |
-| Target and confirmation | Valid hover region, visual difference between hover and selection, confirmation and cancel behaviour. |
-| Action feedback, log, outcome | Where each event appears; what can be inspected during playback; final state and restart placement. |
+Increment A uses a provisional 1950 × 1000 letterboxed stage, unnumbered HP/SP bars and an HP-loss trail. Increment C uses the bottom row for inspection and drag-to-target input. Use full entity hit regions, including transparent margins, and keep drawing and picking aligned after resize or zoom. Distinguish the acting unit from a hovered unit and a chosen target.
 
-The table lists open questions. Example interactions from chat become requirements only when the owner selects them. Record approved behaviour and any deliberate changes to existing controls here before implementing them. Preserve human authorship of visual and audio assets.
+Hover, inspection, zoom and bar animation belong to presentation. For a drag, use the acting unit’s available skills, shared costs and targeting rules. Submit the chosen instance ID through the controller’s revision-checked input path. Combat validates and resolves costs, damage, turn changes and outcomes. Drive the display from each event’s captured values so a heal is visible before a subsequent enemy hit and lethal feedback finishes before the result appears. Restart recreates the launch encounter and invalidates pending input, playback and queued enemy work. Clear any hover, drag, panel and trailing fill with it. [Architecture](04-architecture.md)
 
-## Proposed delivery sequence
+## Visual review criteria used for the redesign
 
-1. Review the sketch with the owner. Capture resting, hover, selected and playback states, including what happens when the pointer leaves a region.
-2. Implement agreed placement in the libGDX presentation. Check shape proportions, labels, drawing bounds and hit regions in both encounters.
-3. Implement agreed pointer behaviours. Hover and pointer exit are presentation-only; neither can execute an attack, spend SP, roll Ignite, or advance a turn. Preserve the controller’s single execution and ordered event playback.
-4. Playtest a complete selection, cancellation, confirmation and restart. Target each of the two dummy cards independently; click a transparent part of an ally card for First Aid. Resize and check that the cursor still selects the intended unit and that action descriptions remain readable. Record actual window sizes and observations.
-5. After the owner reviews the redesigned view, resume the [Iteration 4 backlog](08-first-iteration-backlog.md). Resolve blocked-hit and multi-hit Calc semantics before implementing the counter.
+| When | Decision for the owner | Proposed default for playtesting |
+| --- | --- | --- |
+| A · Visual review | How readable are the labels and bars at 1200 × 675 and 1024 × 768 in the provisional 1.95:1 frame? | Use the two reviewed sizes as reference points while deciding on a minimum. |
+| D polish · Visual review | Do the close-ups feel comfortable when switching or dismissing? | Allies share Ifrit’s zoom and foot line. Enemies aim for 20% of playable width. Keep the full pose and labels visible. |
+
+Use the [roadmap checks and asset list](01-development-roadmap.md#combat-view-increments) for A–E. Five-member parties, acquired or replaced skills and status icons inform spacing and slot order for later work. All artwork and audio come from the owner or human collaborators. [Art handoff](06-art-and-audio.md)

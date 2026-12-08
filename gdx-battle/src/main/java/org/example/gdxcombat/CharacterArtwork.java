@@ -4,6 +4,7 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
@@ -33,38 +34,56 @@ enum CharacterArtwork {
         this.scale = scale;
     }
 
-    static TextureRegionDrawable load(FileHandle file) {
+    record Still(TextureRegionDrawable drawable, Rectangle visibleFraction) {}
+
+    static Still load(FileHandle file) { return load(file, true); }
+
+    static TextureRegionDrawable loadPortrait(FileHandle file) {
+        Still still = load(file, false);
+        return still == null ? null : still.drawable();
+    }
+
+    private static Still load(FileHandle file, boolean trimGround) {
         if (!file.exists()) return null;
         try {
             // Decode before allocating a texture so a corrupt export needs no GPU cleanup.
             Pixmap pixels = new Pixmap(file);
             try {
-                int height = groundedHeight(pixels);
-                if (height == 0) throw new GdxRuntimeException("Image is fully transparent.");
+                Rectangle bounds = visibleBounds(pixels);
+                int height = trimGround ? (int)(bounds.y + bounds.height) : pixels.getHeight();
+                Rectangle fraction = new Rectangle(bounds.x / pixels.getWidth(),
+                        (height - bounds.y - bounds.height) / height,
+                        bounds.width / pixels.getWidth(), bounds.height / height);
                 Texture texture = new Texture(pixels);
                 texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
-                return new TextureRegionDrawable(new TextureRegion(texture, 0, 0, pixels.getWidth(), height));
+                return new Still(new TextureRegionDrawable(new TextureRegion(texture, 0, 0, pixels.getWidth(), height)), fraction);
             } finally {
                 pixels.dispose();
             }
         } catch (GdxRuntimeException error) {
             System.getLogger(CharacterArtwork.class.getName()).log(System.Logger.Level.WARNING,
-                    "Could not load " + file.path() + ". Using the character rectangle.", error);
+                    "Could not load " + file.path() + ". Using the labelled fallback.", error);
             return null;
         }
     }
 
     // Keep the artist's horizontal framing. Remove only fully transparent rows below the stance.
-    static int groundedHeight(Pixmap pixels) {
-        for (int y = pixels.getHeight() - 1; y >= 0; y--) {
+    private static Rectangle visibleBounds(Pixmap pixels) {
+        int left = pixels.getWidth(), top = pixels.getHeight(), right = -1, bottom = -1;
+        for (int y = 0; y < pixels.getHeight(); y++) {
             for (int x = 0; x < pixels.getWidth(); x++) {
-                if ((pixels.getPixel(x, y) & 0xff) != 0) return y + 1;
+                if ((pixels.getPixel(x, y) & 0xff) == 0) continue;
+                left = Math.min(left, x);
+                top = Math.min(top, y);
+                right = Math.max(right, x);
+                bottom = y;
             }
         }
-        return 0;
+        if (right < 0) throw new GdxRuntimeException("Image is fully transparent.");
+        return new Rectangle(left, top, right - left + 1, bottom - top + 1);
     }
 
-    static void attach(Button card, Drawable artwork, float scale) {
+    static Image attach(Button card, Drawable artwork, float scale) {
         Image image = new Image(artwork, Scaling.fit, Align.bottom);
         float width = (card.getWidth() - 2 * INSET) * scale;
         float height = (card.getHeight() - 2 * INSET) * scale;
@@ -72,5 +91,6 @@ enum CharacterArtwork {
         image.setTouchable(Touchable.disabled);
         card.setTouchable(Touchable.enabled);
         card.addActor(image);
+        return image;
     }
 }

@@ -29,6 +29,27 @@ class PlaybackSessionTest {
         clock.advance(session, 1);
     }
 
+    @Test void dropConsumesOneRevisionAndOldReleaseCannotActAfterRestart() {
+        session.restart(session.revision());
+        var swing = new ActionRequest("ifrit-1", ActionId.SWORD_SWING, "enemy-1");
+        long oldPress = session.revision();
+        session.restart(oldPress);
+        session.submit(oldPress, swing);
+        assertNull(session.feedback());
+        assertTrue(session.messages().isEmpty());
+        long freshPress = session.revision();
+        session.submit(freshPress, swing);
+        session.submit(freshPress, swing);
+        assertEquals(swing, session.feedback().request());
+        assertEquals(38, session.units().get(2).hp());
+        assertEquals(2, session.units().get(0).sp());
+        assertEquals(1, session.messages().size());
+        finish();
+        session.submit(freshPress, swing);
+        assertNull(session.feedback());
+        assertEquals("saria-1", session.active().instanceId());
+    }
+
     @Test void acceptedHitIsPresentedOnceAndHpInterpolatesWithoutMutatingBattle() {
         session.restart(0);
         long input = submit(ActionId.SWORD_SWING, "enemy-1");
@@ -40,7 +61,8 @@ class PlaybackSessionTest {
         clock.advance(session, 2); // first frame always shows starting HP
         assertEquals(60, clock.displayedHp("enemy-1", 38, session.feedback()));
         clock.advance(session, 0.45f);
-        int shown = clock.displayedHp("enemy-1", 38, session.feedback());
+        assertEquals(38, clock.displayedHp("enemy-1", 38, session.feedback()));
+        float shown = clock.trailingHp("enemy-1", 38, session.feedback());
         assertTrue(shown > 38 && shown < 60);
         assertEquals(38, session.units().get(2).hp());
         finish();
@@ -148,9 +170,11 @@ class PlaybackSessionTest {
         assertEquals(100, clock.displayedHp("ifrit-1", 90, attack));
         assertEquals(38, clock.displayedHp("enemy-1", 34, attack));
         clock.advance(session, 0.45f);
-        int allyHp = clock.displayedHp("ifrit-1", 90, attack);
+        assertEquals(90, clock.displayedHp("ifrit-1", 90, attack));
+        float allyHp = clock.trailingHp("ifrit-1", 90, attack);
         assertTrue(allyHp > 90 && allyHp < 100);
         assertEquals(38, clock.displayedHp("enemy-1", 34, attack));
+        assertEquals(38, clock.trailingHp("enemy-1", 34, attack));
         assertEquals(5, attack.event().after().get("enemy-1").igniteTicks());
         assertTrue(session.messages().stream().noneMatch(m -> m.contains("lost 4 HP")));
         finish();
@@ -160,7 +184,8 @@ class PlaybackSessionTest {
         assertEquals(90, clock.displayedHp("ifrit-1", 90, tick));
         assertEquals(38, clock.displayedHp("enemy-1", 34, tick));
         clock.advance(session, 0.45f);
-        int enemyHp = clock.displayedHp("enemy-1", 34, tick);
+        assertEquals(34, clock.displayedHp("enemy-1", 34, tick));
+        float enemyHp = clock.trailingHp("enemy-1", 34, tick);
         assertTrue(enemyHp < 38 && enemyHp > 34);
         assertFalse(session.playerTurn());
         assertTrue(queued.isEmpty());
@@ -241,6 +266,11 @@ class PlaybackSessionTest {
         clock.advance(session, 0);
         assertEquals(90, clock.displayedHp("ifrit-1", 100, session.feedback()));
         assertEquals(10, session.feedback().result().healing());
+        clock.advance(session, 0.45f);
+        float healing = clock.displayedHp("ifrit-1", 100, session.feedback());
+        assertTrue(healing > 90 && healing < 100);
+        assertEquals(healing, clock.trailingHp("ifrit-1", 100, session.feedback()));
+        assertTrue(queued.isEmpty());
         finish();
         queued.remove().run();
         finish();

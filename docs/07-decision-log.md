@@ -82,7 +82,7 @@ Iteration 2 is deliberately incomplete; no healing, enemy attack/AI, or interact
 - SP cap/costs are resolved in I12-I13; separate action counters remain undecided.
 - Define condition replacement, refresh, and cancellation.
 - Decide Pyroclasm's conditional modifier and allied Fire Boost damage. I16 records the Ignite decision.
-- Specify shield hit consumption and Calc gain for blocked/multi-hit attacks.
+- Specify Calcium Shield hit consumption. The Calc gain decision is recorded in I19.
 - Specify Scorched Earth upkeep/termination and Calcification action restrictions/duration.
 
 ### Before art production
@@ -212,4 +212,14 @@ Apply five affected-unit turn-end ticks of 4 true damage. Success refreshes to f
 
 The optional libGDX encounter fields Ifrit, Saria and Astgenne against 60-HP and 120-HP training enemies. Astgenne has Strike, Heavy Strike and an integrated human-made static sketch. The owner confirmed the gameplay and later the in-game view with the new sketch.
 
-The owner prioritized the [Combat menu redesign](15-combat-menu-redesign.md) before Calc. Collect the owner’s sketches and document placement and pointer interactions first. Precise layout, hover behaviour, colours and transitions await design review.
+The owner prioritized the [combat menu redesign](15-combat-menu-redesign.md) before Calc. The four sketches establish playable-character hover, click for skill details, valid drop to confirm once, and click for unit inspection. Ally panels appear on the right and enemy panels on the left. The index records remaining owner decisions by increment and labels proposed defaults.
+
+## I18 — Turn-owned controls (2026-12-07)
+
+After C passed the owner’s playtest, the owner assigned the bottom strip to the presented acting ally. Unit clicks inspect that instance and its skills. Only the acting strip casts. See [acting controls and unit inspection](15e-active-turn-and-unit-inspection.md).
+
+## I19 — Redesign checkpoint and Saria’s Calc counter (2026-12-07)
+
+The owner reported that the combat-menu redesign passed manual playtesting. Increment E is owner-verified and the redesign checkpoint is closed.
+
+The owner approved 0 starting Calc, a cap of 5 and one gain per direct enemy attack action that lands on Saria, including zero-damage hits. Multiple hits within one action share that gain. Separate actions qualify independently. Status damage, healing, rejections and hits on other allies grant none. Combat records increases after the direct attack. Calcium Shield spending is next, following review of the counter. [Combat rules](03-combat-rules.md#sarias-calc-counter)

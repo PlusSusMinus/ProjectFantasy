@@ -20,6 +20,7 @@ public final class ProvisionalCombatDefinitions {
     public static final int IGNITE_DURATION_TICKS = 5;
     public static final int INITIAL_SP = 1;
     public static final int MAXIMUM_SP = 3;
+    public static final int MAXIMUM_CALC = 5;
     public static final int SP_REGENERATION = 1;
     public static final int FIRST_AID_BASE_HEALING = 12;
     public static final int FIRST_AID_BOOSTED_HEALING = 24;
@@ -45,7 +46,14 @@ public final class ProvisionalCombatDefinitions {
 
     /** Isolated desktop review. Only enemy maximum HP differs from normal play. */
     public static BattleState igniteReviewBattle() {
-        return new BattleState(roster(trainingVariant(PLACEHOLDER_ENEMY.name(), 200)), 2L);
+        return new BattleState(roster(trainingVariant(PLACEHOLDER_ENEMY.name(), 200, PLACEHOLDER_ENEMY.attack())), 2L);
+    }
+
+    /** Saria opens at the lowest HP. Against her DEF, the two Basic Attacks deal 3 and 0. */
+    public static BattleState calcReviewBattle() {
+        var training = trainingVariant("Training Enemy", 300, PLACEHOLDER_ENEMY.attack());
+        var light = trainingVariant("Light Training Enemy", 300, SARIA.defence());
+        return new BattleState(twoEnemyRoster(training, light, 60), 2L);
     }
 
     public static BattleState twoEnemyBattle() {
@@ -57,24 +65,32 @@ public final class ProvisionalCombatDefinitions {
     }
 
     private static List<CombatantState> twoEnemyRoster() {
-        var units = new ArrayList<>(roster(PLACEHOLDER_ENEMY));
+        return twoEnemyRoster(PLACEHOLDER_ENEMY,
+                trainingVariant("Reinforced Training Enemy", 120, PLACEHOLDER_ENEMY.attack()), SARIA.maximumHp());
+    }
+
+    private static List<CombatantState> twoEnemyRoster(CombatantDefinition first, CombatantDefinition second, int sariaHp) {
+        var units = new ArrayList<>(roster(first, sariaHp));
         units.add(new CombatantState("astgenne-1", ASTGENNE, Team.PARTY, ASTGENNE.maximumHp()));
-        var reinforced = trainingVariant("Reinforced Training Enemy", 120);
-        units.add(new CombatantState("enemy-2", reinforced, Team.ENEMY, reinforced.maximumHp()));
+        units.add(new CombatantState("enemy-2", second, Team.ENEMY, second.maximumHp()));
         return units;
     }
 
     // Both dummies use the training enemy content ID for artwork. Battle events use instance IDs.
-    private static CombatantDefinition trainingVariant(String name, int maximumHp) {
+    private static CombatantDefinition trainingVariant(String name, int maximumHp, int attack) {
         var enemy = PLACEHOLDER_ENEMY;
-        return new CombatantDefinition(enemy.id(), name, maximumHp, enemy.attack(), enemy.defence(),
+        return new CombatantDefinition(enemy.id(), name, maximumHp, attack, enemy.defence(),
                 enemy.speed(), enemy.artsAttack(), enemy.resistance(), enemy.actions());
     }
 
     private static List<CombatantState> roster(CombatantDefinition enemy) {
+        return roster(enemy, SARIA.maximumHp());
+    }
+
+    private static List<CombatantState> roster(CombatantDefinition enemy, int sariaHp) {
         return List.of(
                 new CombatantState("ifrit-1", IFRIT, Team.PARTY, IFRIT.maximumHp()),
-                new CombatantState("saria-1", SARIA, Team.PARTY, SARIA.maximumHp()),
+                new CombatantState("saria-1", SARIA, Team.PARTY, sariaHp),
                 new CombatantState("enemy-1", enemy, Team.ENEMY, enemy.maximumHp()));
     }
 }

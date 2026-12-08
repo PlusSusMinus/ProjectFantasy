@@ -10,7 +10,7 @@ Clicking an enemy in the [base combat view](15a-base-combat-view.md) opens the s
 | --- | --- |
 | Battlefield focus | Smoothly zoom toward the clicked enemy. Dim the surrounding battlefield while keeping that enemy, its name and both attached bars at their usual brightness. |
 | Panel placement | The sketch places the enemy’s details on the **left**, with the focused enemy visible on the **right**. The ally sketch places its panel on the opposite side. |
-| Panel contents | Show the selected enemy’s portrait and name, then its HP and SP bars with numeric values, the status section and its short lore description. Show a vertical scrollbar when the content overflows. The battlefield labels continue to use bars without numbers. Status icons are planned for a later increment. |
+| Panel contents | Show the selected enemy’s portrait and name, then its HP and SP bars with numeric values, status, read-only expandable skills with SP costs and effects, and short lore. Show a vertical scrollbar when the content overflows. The battlefield labels continue to use bars without numbers. Status icons are planned for a later increment. |
 | Target identity | Read the selected enemy’s own values. In the current two-enemy encounter, Training Enemy and Reinforced Training Enemy share a sprite but have independent HP, SP and Ignite state. |
 
 ## Click and drop are different gestures
@@ -24,6 +24,6 @@ A click inspects the enemy without spending SP or advancing the turn. Releasing 
 3. Compare an ally click with an enemy click. Both should give the same zoom, dimming and inspection behaviour, with room to see the selected unit beside the panel.
 4. Drop a valid attack onto an enemy. Verify that the attack resolves once and its feedback remains visible.
 
-## Still to decide across both detail views
+## Shared inspection controls
 
-How the player dismisses the panel, whether they can inspect another unit while it is open, and what happens during combat playback remain open. Enemy portrait assets and any HP-dependent enemy expressions also need an art decision. The four expression thresholds in sketch 1 were specified for playable characters.
+Use the dummy artwork as the training enemy portrait fallback. Both enemies retain independent instance values. Escape, Close or a background click dismisses inspection. Click another visible unit to switch. Inspection is available during player input. See [acting controls and unit inspection](15e-active-turn-and-unit-inspection.md).

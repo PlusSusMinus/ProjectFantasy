@@ -11,6 +11,15 @@ public final class CombatantState {
     private final CombatantDefinition definition;
     private final Team team;
     private int hp;
+    private int calc;
+    public int calc() { return calc; }
+    public boolean hasCalcTalent() { return definition.id().equals(ProvisionalCombatDefinitions.SARIA.id()); }
+    boolean gainCalc() {
+        if (!hasCalcTalent() || calc >= ProvisionalCombatDefinitions.MAXIMUM_CALC) return false;
+        calc++;
+        return true;
+    }
+
     private int igniteTicks;
     public int igniteTicks() { return igniteTicks; }
     void refreshIgnite() { igniteTicks = ProvisionalCombatDefinitions.IGNITE_DURATION_TICKS; }

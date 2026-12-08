@@ -79,7 +79,7 @@ The playable libGDX client uses the root combat jar. From PowerShell in the root
 .\mvnw.cmd -f gdx-battle/pom.xml compile exec:java
 ```
 
-Choose an action, click a highlighted target, then Confirm. The next turn opens
+Click a skill for details or drag it onto a highlighted target to act. The next turn opens
 after action feedback. See the [playable libGDX guide](docs/14-libgdx-combat.md)
 for IntelliJ setup, tests and the desktop checklist.
 
@@ -187,7 +187,7 @@ For a reproducible protected/unprotected scenario run:
 The controlled fixture starts Saria at 50 HP, below Ifrit: enemy damage is 1 while
 protected (15 ATK - 12 DEF = 3, halved and rounded down), then 3 after expiration.
 These are automated domain and injected-console tests, not manual IntelliJ testing.
-Shielding is not Calcium Shield; no condition-slot system or Calc counter is added.
+Saria now gains Calc from direct enemy attack actions. Her existing Shielding skill continues to cost 1 SP. Calcium Shield spending is planned for the next increment. [Playable Calc review](docs/14-libgdx-combat.md#reproducible-calc-review)
 
 ## Separate desktop layout planning tool
 
